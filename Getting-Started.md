@@ -1,5 +1,3 @@
-# Getting Started  
-  
 ## Requirements  
   
 - **Fabric:** **Fabric API** is required additionally.  
