@@ -1,5 +1,3 @@
-# Configuration Class  
-  
 A configuration is an ordinary class annotated with `@AutoConfig`. Requirements:  
   
 - **Public no-argument constructor** — used to produce the default values.  
