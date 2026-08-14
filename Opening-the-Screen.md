@@ -1,5 +1,3 @@
-# Opening the Screen  
-  
 The settings screen is created with a single call:  
   
 ```java  
