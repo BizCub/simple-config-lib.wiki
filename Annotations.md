@@ -1,5 +1,3 @@
-# Annotations  
-  
 ## @AutoConfig (class)  
   
 | Parameter | Default | Purpose |  
