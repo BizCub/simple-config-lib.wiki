@@ -10,5 +10,5 @@
 - [[Widgets and Types]] — supported field types and widgets  
 - [[Opening the Screen]] — obtaining and opening the settings screen  
 - [[Localization]] — translation keys  
-- [[Utilities]] — client-side utilities (Id, components, keybinds)  
+- [[Utilities]] — client-side utilities
 - [[FAQ]]
