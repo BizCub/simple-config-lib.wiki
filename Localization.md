@@ -1,5 +1,3 @@
-# Localization  
-  
 Localization is enabled via `@AutoConfig(translate = true)`. Without it, field labels are derived from the field names in a human-readable form.  
   
 Keys (when `translate = true`):  
