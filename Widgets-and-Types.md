@@ -1,5 +1,3 @@
-# Widgets and Types  
-  
 The field type determines the widget automatically:  
   
 | Field type | Widget |  
