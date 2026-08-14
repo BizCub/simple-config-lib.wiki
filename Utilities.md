@@ -1,5 +1,3 @@
-# Utilities  
-  
 The library includes client-side utilities that work independently of the Minecraft version.  
   
 ## Id — identifiers  
