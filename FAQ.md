@@ -1,5 +1,3 @@
-# FAQ  
-  
 **Do players need to install the library?**  
 Only if another mod requires it. Simple Config Lib is a dependency and needs no separate configuration — it simply makes the settings of the mods that use it work.  
   
