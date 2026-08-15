@@ -21,7 +21,7 @@ repositories {
 }  
   
 dependencies {  
-    implementation "maven.modrinth:PY2YT7QI:1.0-fabric+1.21.1"  
+    implementation "maven.modrinth:PY2YT7QI:<version>"  
 }  
 ```  
   
