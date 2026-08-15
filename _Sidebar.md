@@ -1,5 +1,6 @@
 - [[Home]]  
 - [[Getting Started]]  
+- [[Using as a Dependency]]  
 - [[Configuration Class]]  
 - [[Annotations]]  
 - [[Widgets and Types]]  
