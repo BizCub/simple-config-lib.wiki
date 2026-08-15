@@ -21,15 +21,14 @@ repositories {
 }  
   
 dependencies {  
-    implementation "maven.modrinth:PY2YT7QI:1.0"  
+    implementation "maven.modrinth:PY2YT7QI:1.0-fabric+1.21.1"  
 }  
 ```  
   
 Coordinate format: `maven.modrinth:<projectId-or-slug>:<versionNumber-or-versionId>`.  
   
 - `<projectId>` — `PY2YT7QI` (the slug `simple-config-lib` also works).  
-- `<version>` — a readable version number (e.g. `	
-1.0-fabric+1.21.1`) or the `versionId` from the version page URL (`.../version/<versionId>`).  
+- `<version>` — a readable version number (e.g. `1.0-fabric+1.21.1`) or the `versionId` from the version page URL (`.../version/<versionId>`).  
   
 ---  
   
