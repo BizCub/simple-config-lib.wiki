@@ -5,10 +5,11 @@
 ## Contents  
   
 - [[Getting Started]] — setup and your first config  
+- [[Using as a Dependency]] — add the library via Modrinth/CurseForge Maven  
 - [[Configuration Class]] — how a configuration is described  
 - [[Annotations]] — annotation reference  
 - [[Widgets and Types]] — supported field types and widgets  
 - [[Opening the Screen]] — obtaining and opening the settings screen  
 - [[Localization]] — translation keys  
-- [[Utilities]] — client-side utilities
+- [[Utilities]] — client-side utilities (Id, components, keybinds)  
 - [[FAQ]]
