@@ -14,7 +14,7 @@
 | `@Slider` | `min()`, `max()`, `step()` = `1` | Integer slider for `int`/`Integer`. |  
 | `@Color` | `alpha()` = `false` | Color picker for `int`/`Integer`; `alpha = true` — with transparency. |  
 | `@EnumConfig` | `translate()` = `false` | Localize enum values (works together with `@AutoConfig(translate=true)`). |  
-| `@ListConfig` | `expanded()`, `addToFront()`, `editable()` = `true`, `translateElements()` | Configure list display. |  
+| `@ListConfig` | `expanded()`, `addToFront()`, `editable()` = `true`, `translateElements()`, `expandElements()` | Configure list display. |  
 | `@ConfigGroup` | `value()` | Places the field into a tab/group with the given key. |  
 | `@Category` | `expanded()` = `false` | A nested object shown as an expandable category. |  
 | `@Tooltip` | — | Tooltip (requires a translation key). |
