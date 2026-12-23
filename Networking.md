@@ -1,57 +1,38 @@
-Simple Config Lib includes a small cross-loader networking layer (Fabric / Forge / NeoForge) used internally to sync server-side and common configs. You can reuse it for your own packets.
+# Configuration synchronization
 
-## Payloads
+SCL synchronizes registered configurations.
 
-A payload is a `record` that implements `SclPayload` and declares a `public static final Identifier ID`:
+## Which side owns a setting?
+
+| `ConfigSide` | Outside a world | In a world |
+| --- | --- | --- |
+| `CLIENT` | Editable locally | Stays local. Changes can preview immediately. |
+| `SERVER` | Read-only in the client editor | Server-owned. The integrated server owner or an authorized admin can save. |
+| `COMMON` (default) | Editable locally | Server values apply while connected. The host or an authorized admin can save. |
+
+Register `SERVER` and `COMMON` configurations in shared initialization on both sides. Matching uses `holder.id()`, the fully qualified class name. Keep class names and data layouts consistent between client and server. The annotation's `name` controls the default file path and translation prefix.
 
 ```java
-public record HelloPayload(String message, int value) implements SclPayload {
-    public static final Identifier ID = Id.fromNamespaceAndPath("my_mod", "hello");
+@AutoConfig(name = "example/server", side = ConfigSide.SERVER)
+public class ServerRules {
+    public boolean allowTrading = true;
 }
 ```
 
-- The `ID` field is **required** — it is read via reflection and used as the channel/packet id.
-- Serialization is generated automatically from the record components via `PayloadRegistry` — you don't write encode/decode by hand.
+Register with `ConfigHolder.register(ServerRules.class)`. Keep client-only imports out of this class.
 
-### Supported component types
+## Join, edit and disconnect
 
-Out of the box `SclCodecs` supports `String`, `Integer`/`int`, `Boolean`/`boolean` and `ItemStack`. To use other types, register a codec:
+1. On player join, the server sends a `ConfigSyncPayload` for every registered `SERVER` and `COMMON` config (`onPlayerJoin`). `ConfigHolder.applyServerSnapshot(id, json)` applies matching synchronized holders in memory.
+2. The editor works on a draft. Clicking **Done** in a world sends the proposed snapshot and a request ID.
+3. The server checks `COMMANDS_ADMIN` or singleplayer ownership, looks up the holder, rejects client-only configs and calls `saveSnapshot`.
+4. On success the server broadcasts the new snapshot. The requester receives a result tied to the request ID. A failed save leaves the draft available for retry.
+5. Discarding a draft keeps any newer server state. On disconnect SCL reloads `SERVER` and `COMMON` holders from local storage or defaults.
 
-```java
-SclCodecs.register(MyType.class, SclStreamCodec.of(
-        (buffer, value) -> { /* write */ },
-        buffer -> { /* read */ }));
-```
+GUI visibility rules such as `@DependsOn` and `@HiddenInGui` do not provide access control. Synchronized snapshots include hidden persistent fields and are sent to connected players.
 
-Unsupported types throw an exception at registration/validation time (via `PayloadRegistry.validate`, which is called when you register a handler).
+## Reloading from disk
 
-## Registering handlers
+Admins can reload server-side configs at runtime with the `/simpleconfig reload` command (requires `COMMANDS_ADMIN`). It re-reads every registered `SERVER` and `COMMON` config from disk, notifies `onChange` listeners when values change, and broadcasts the updated state to all connected players. This is useful after editing the JSON files on the server manually. Reloading does not call `onSave`.
 
-Register handlers once during mod init (before packets are used). `Network` deduplicates by type, so registering the same type twice is a no-op:
-
-```java
-// Server-side handler (packet sent from a client)
-Network.registerServerbound(HelloPayload.class, (payload, player) -> {
-// runs on the server thread, `player` is the sender
-});
-
-// Client-side handler (packet sent from the server)
-Network.registerClientbound(HelloPayload.class, payload -> {
-// runs on the client
-});
-```
-
-`Network.registerServerbound` / `registerClientbound` call `PayloadRegistry.validate(type)`, which checks the `ID` field and that every record component has a codec.
-
-## Sending packets
-
-```java
-// From server to a single player
-Network.sendToPlayer(serverPlayer, new HelloPayload("hi", 1));
-
-// From server to everyone
-Network.sendToAllPlayers(server, new HelloPayload("hi", 1));
-
-// From client to server
-NetworkClient.sendToServer(new HelloPayload("hi", 1));
-```
+A direct `holder.save()` writes to disk. It does not by itself broadcast a packet. See [[Configuration Class]] for callback and persistence details.

@@ -11,6 +11,7 @@
 - [[Widgets and Types]] — supported field types and widgets
 - [[Opening the Screen]] — obtaining and opening the settings screen
 - [[Localization]] — translation keys
-- [[Networking]] — cross-loader packet helpers (payloads, handlers, sending)
-- [[Utilities]] — client-side utilities (Id, components, keybinds)
+- [[Editor Controls]] — search, editing, resetting and saving settings
+- [[Editor Settings]] — customize the editor
+- [[Networking]] — configuration synchronization, permissions and reloads
 - [[FAQ]]

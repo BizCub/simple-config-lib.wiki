@@ -6,6 +6,7 @@
 - [[Widgets and Types]]
 - [[Opening the Screen]]
 - [[Localization]]
-- [[Utilities]]
+- [[Editor Controls]]
+- [[Editor Settings]]
 - [[Networking]]
 - [[FAQ]]
